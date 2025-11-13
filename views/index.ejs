@@ -1,0 +1,32 @@
+<%- include("partials/header") %>
+
+<link rel="stylesheet" href="/css/styles.css">
+
+<div class="container">
+  <h1>📝 Task Manager</h1>
+
+  <form action="/add" method="POST" class="add-task">
+    <input type="text" name="title" placeholder="Enter task..." required />
+    <button type="submit">Add</button>
+  </form>
+
+  <ul id="taskList">
+    <% tasks.forEach(task => { %>
+      <li data-id="<%= task.id %>">
+        <form action="/update/<%= task.id %>" method="POST">
+          <input type="text" name="title" value="<%= task.title %>" />
+          <button type="submit">Update</button>
+        </form>
+        <form action="/delete/<%= task.id %>" method="POST">
+          <button>Delete</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+<script src="/js/main.js"></script>
+
+<%- include("partials/footer") %>

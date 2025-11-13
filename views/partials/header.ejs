@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <h2><a href="/" class="logo">📝 TaskManager</a></h2>
+    </div>
+
+    <div class="nav-right">
+      <a href="/">Home</a>
+      <a href="/admin">Admin</a>
+      <button id="themeToggle" title="Toggle Dark Mode">🌙</button>
+    </div>
+  </nav>
+
+  <script>
+    // ==== Theme Toggle (Dark / Light Mode) ====
+    const toggle = document.getElementById('themeToggle');
+    toggle?.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      toggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+    });
+  </script>

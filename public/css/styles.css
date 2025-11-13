@@ -1,0 +1,244 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f4f6f8;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column; /* stack content vertically */
+  min-height: 100vh; /* full viewport height */
+}
+
+
+.container {
+  width: 90%;
+  max-width: 600px;
+  background: #fff;
+  margin: 50px auto 0 auto; /* top margin only, center horizontally */
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  flex: 1; /* let container grow to fill space */
+}
+
+/* ==== Header ==== */
+.container h1 {
+  text-align: center;
+  color: #0078d7;
+  margin-bottom: 25px;
+}
+
+/* ==== Add Task Form ==== */
+.add-task {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.add-task input[type="text"] {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.2s;
+}
+
+.add-task input[type="text"]:focus {
+  border-color: #0078d7;
+}
+
+.add-task button {
+  background: #0078d7;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.add-task button:hover {
+  background: #005ea6;
+}
+
+/* ==== Task List ==== */
+#taskList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#taskList li {
+  background: #f8f9fa;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+#taskList li:hover {
+  transform: scale(1.02);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ==== Task Edit & Delete ==== */
+#taskList form {
+  display: inline-block;
+  margin: 0 5px;
+}
+
+#taskList input[type="text"] {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+}
+
+#taskList button {
+  background: #0078d7;
+  color: #fff;
+  border: none;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+#taskList button:hover {
+  background: #005ea6;
+}
+
+/* Delete Button */
+#taskList form[action^="/delete"] button {
+  background: #e74c3c;
+}
+
+#taskList form[action^="/delete"] button:hover {
+  background: #c0392b;
+}
+
+/* ==== Responsive ==== */
+@media (max-width: 500px) {
+  .add-task {
+    flex-direction: column;
+  }
+
+  .add-task button {
+    width: 100%;
+  }
+
+  #taskList li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #taskList form {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  #taskList input[type="text"] {
+    flex: 1;
+    margin-right: 8px;
+  }
+}
+
+
+/* ==== Navbar ==== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0078d7;
+  color: #fff;
+  padding: 12px 25px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 20px;
+  transition: 0.2s;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+.logo {
+  color: #fff;
+  font-weight: 600;
+}
+
+#themeToggle {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #fff;
+  margin-left: 15px;
+}
+
+/* ==== Dark Mode ==== */
+body.dark-mode {
+  background: #121212;
+  color: #f4f4f4;
+}
+
+body.dark-mode .container {
+  background: #1e1e1e;
+  color: #f4f4f4;
+}
+
+body.dark-mode input,
+body.dark-mode button {
+  border-color: #444;
+}
+
+body.dark-mode #taskList li {
+  background: #2c2c2c;
+}
+
+body.dark-mode .navbar {
+  background: #222;
+}
+
+.footer {
+  text-align: center;
+  padding: 15px;
+  background: transparent;
+  color: #555;
+  margin-top: auto; /* push it down */
+}
+
+
+
+
+/* .footer {
+  text-align: center;
+  margin-top: 40px;
+  color: #555;
+}
+.footer {
+  text-align: center;
+  padding: 15px;
+  background: transparent;
+  color: #555;
+  margin-top: auto;
+}
+.footer a {
+  color: #0078d7;
+  text-decoration: none;
+}  */
